@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA' 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz' 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI' 'sha384-loJDlsaQal6mtCFqDOaFBEzsgRrg0eoFi0CBxbXMrOYYiV5ShQhhzEofJqzsWhuW' 'sha384-+1YrJtNP9iwZIzPmZuX+XOd0L9CW7xS25zAqBE1+0YWZyb4ouPVfFiixGDZXeLcj' 'sha384-ktK3WvaLiErvfigasGgATsmyfzbR3Yky0ErivbJEYPX5WW3qQZxhq2Q3WHhWqh2h' 'sha384-C1hegn5OfNGKfc43EGR2mVVhRq/pbZTZgxJGqSSvlbno5jajL7zDBWYlIoz2MV/3'; connect-src https://hansen-interests-forecast-residence.trycloudflare.com; img-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
-<link rel="preconnect" href="https://hansen-interests-forecast-residence.trycloudflare.com" crossorigin><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA' 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz' 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI' 'sha384-loJDlsaQal6mtCFqDOaFBEzsgRrg0eoFi0CBxbXMrOYYiV5ShQhhzEofJqzsWhuW' 'sha384-+1YrJtNP9iwZIzPmZuX+XOd0L9CW7xS25zAqBE1+0YWZyb4ouPVfFiixGDZXeLcj' 'sha384-m5kz6wEUbG5J+/t1bvM75Om0fvqlY/p/747Y6Cm11wiezovcUp+mIpVT71dt6i3v' 'sha384-C1hegn5OfNGKfc43EGR2mVVhRq/pbZTZgxJGqSSvlbno5jajL7zDBWYlIoz2MV/3'; connect-src https://ment-consortium-convenience-directly.trycloudflare.com; img-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<link rel="preconnect" href="https://ment-consortium-convenience-directly.trycloudflare.com" crossorigin><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/rathaus-wappen-d6a8a66058bb.svg" type="image/svg+xml">
 <title>Rathaus Bad Kösen</title>
@@ -352,7 +352,7 @@ if(window.self!==window.top){
 }
 const DEMO=false;
 let sessionToken='';
-const apiHost='https://hansen-interests-forecast-residence.trycloudflare.com';
+const apiHost='https://ment-consortium-convenience-directly.trycloudflare.com';
 async function request(route,body={}){
  const auth=sessionToken;const response=await fetch(apiHost+'/api/'+route,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',...(auth&&(route==='logout'||route.startsWith('admin/'))?{Authorization:'Bearer '+auth}:{})},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(15000)});
  if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Der Server ist nicht erreichbar. Bitte versuchen Sie es erneut.');
