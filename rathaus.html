@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA' 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz' 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI' 'sha384-loJDlsaQal6mtCFqDOaFBEzsgRrg0eoFi0CBxbXMrOYYiV5ShQhhzEofJqzsWhuW' 'sha384-+1YrJtNP9iwZIzPmZuX+XOd0L9CW7xS25zAqBE1+0YWZyb4ouPVfFiixGDZXeLcj' 'sha384-m5kz6wEUbG5J+/t1bvM75Om0fvqlY/p/747Y6Cm11wiezovcUp+mIpVT71dt6i3v' 'sha384-C1hegn5OfNGKfc43EGR2mVVhRq/pbZTZgxJGqSSvlbno5jajL7zDBWYlIoz2MV/3'; connect-src https://ment-consortium-convenience-directly.trycloudflare.com; img-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
-<link rel="preconnect" href="https://ment-consortium-convenience-directly.trycloudflare.com" crossorigin><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA' 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz' 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI' 'sha384-+c+dLSWs+yXm90Z0vk2FU88q8AU2ZKYFVcSux0FRjH6TfLV5M2MGx7VQRo/LSsVe' 'sha384-+1YrJtNP9iwZIzPmZuX+XOd0L9CW7xS25zAqBE1+0YWZyb4ouPVfFiixGDZXeLcj' 'sha384-g8XGXW74sE0Lxx43Xvf1AYrL2+YAro+nU0FKoBUIYlI1FmMWPVokrPjfjUyE+2AL' 'sha384-IRWjbBk/2Tjd5P6q97Q6R8/7qRsua9HwP7kFiukn83eMLg85HxziPJi1MrPWQfu2'; connect-src https://ugreen-nas.tail7924f9.ts.net:8443; img-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<link rel="preconnect" href="https://ugreen-nas.tail7924f9.ts.net:8443" crossorigin><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/rathaus-wappen-d6a8a66058bb.svg" type="image/svg+xml">
 <title>Rathaus Bad Kösen</title>
@@ -222,6 +222,37 @@ dialog[aria-busy=true],dialog[aria-busy=true] button{cursor:progress}
 }
 @media(max-width:355px){.day .slot>span:first-child svg{display:none}.calendar .toolbar{justify-content:center}.pair{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+.calendar .instruction{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.instruction button{font-size:14px;min-height:40px}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
+.months button{align-items:flex-start;text-align:left;flex-direction:column;gap:4px;padding:13px}
+.months small{font-weight:400;font-size:13px}
+.repNav{margin:18px 0}
+.repNav h3{margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.metrics>div{border-radius:11px;background:#edf6ff;padding:12px}
+.metrics strong{display:block;font-size:20px;letter-spacing:-.4px}
+.monthBars{margin:8px 0 14px}
+.barRow{width:100%;display:grid;grid-template-columns:100px 1fr 170px;gap:12px;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:7px}
+.barRow small{text-align:right;font-size:13px;grid-column:3}
+.meter{display:flex;background:#eef3f8;border-radius:4px;overflow:hidden;height:12px}
+.meter span{background:var(--blue)}
+.meter span+span{background:#bd7500}
+.bookedKey{color:var(--blue)}
+.blockKey{color:#8e5800}
+.reportNote,.backupNote{margin:17px 0 10px}
+.state.blocked,.pill.blocked{color:#794b02;background:#fff0cd}
+.duration{font-weight:650;display:block;margin:4px 0 0;color:#154e82}
+@media(max-width:590px){
+ .months,.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .months button{padding:10px;font-size:15px}
+ .barRow{grid-template-columns:1fr auto;gap:4px;padding:9px 0;font-size:14px}
+ .barRow small{grid-column:2;grid-row:1;font-size:12px}
+ .meter{grid-row:2;grid-column:1/3;height:7px}
+ .metrics strong{font-size:17px}
+ .metrics>div{padding:10px}
+ .calendar .instruction{font-size:14px;justify-content:space-between}
+}
 </style>
 </head>
 <body><div class="testinfo"><strong>Vereinstest</strong> · Nur Beispieldaten verwenden</div>
@@ -246,7 +277,7 @@ dialog[aria-busy=true],dialog[aria-busy=true] button{cursor:progress}
 <div class="toolbar"><h2 id="month" aria-live="polite"></h2>
 <div class="switch"><button data-do="today" class="outline">Heute</button><button aria-label="Vorheriger Monat" data-do="prev" class="outline square" data-icon="ChevronLeft"></button><button aria-label="Nächster Monat" data-do="next" class="outline square" data-icon="ChevronRight"></button></div>
 </div>
-<p class="instruction">Tag auswählen und freie Zeiten ansehen</p>
+<p class="instruction">Tag auswählen <button class="link" data-do="year">Jahresübersicht</button></p>
 <div class="week" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
 <div id="grid" role="group" aria-label="Tag wählen. Mit den Pfeiltasten den Tag wechseln."></div>
 <div class="legend"><span><i class="free"></i>Frei</span><span><i class="part"></i>Teilweise belegt</span><span><i class="full"></i>Belegt</span></div>
@@ -335,7 +366,34 @@ function transition(row,action,body,admin,occupied){
  }
  throw Error('Bitte prüfen Sie den aktuellen Stand und Ihre Nachricht.');
 }
-if(typeof module!=='undefined')module.exports={contactInfo,nowLocal,shift,hour,clean,validate,transition};
+// Zeitangaben sind Ortszeit in Bad Kösen. Bei der Zeitumstellung im Herbst
+// entspricht die doppelte Stunde der ersten Ausprägung wie in der Kalenderansicht.
+const berlinParts=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',hourCycle:'h23',hour:'2-digit',minute:'2-digit',year:'numeric',month:'2-digit',day:'2-digit'});
+function berlinMs(t){
+ const base=Date.parse(t+'Z');
+ for(const offset of [2,1]){
+  const ms=base-offset*3600000;
+  if(berlinParts.format(ms).replace(' ','T')===t)return ms;
+ }
+ throw Error('Diese Ortszeit existiert nicht.');
+}
+const elapsed=(start,end)=>(berlinMs(end)-berlinMs(start))/60000;
+function duration(minutes){
+ const h=Math.floor(minutes/60),m=minutes%60;
+ return [h?h+(h===1?' Stunde':' Stunden'):'',m?m+' Minuten':''].filter(Boolean).join(' ')||'0 Stunden';
+}
+function nextMonth(first){return shift(first,32).slice(0,7)+'-01';}
+function slices(row){
+ const parts=[];
+ for(let day=row.start.slice(0,7)+'-01';day+'T00:00'<row.end;day=nextMonth(day)){
+  const from=day+'T00:00',to=nextMonth(day)+'T00:00';
+  const n=elapsed(row.start<from?from:row.start,row.end>to?to:row.end);
+  parts.push({month:day.slice(0,7),booked:row.blocked?0:n,blocked:row.blocked?n:0,starts:!row.blocked&&row.start>=from?1:0});
+ }
+ return parts;
+}
+
+if(typeof module!=='undefined')module.exports={elapsed,slices,duration,contactInfo,nowLocal,shift,hour,clean,validate,transition};
 
 </script>
 <script>
@@ -352,7 +410,7 @@ if(window.self!==window.top){
 }
 const DEMO=false;
 let sessionToken='';
-const apiHost='https://ment-consortium-convenience-directly.trycloudflare.com';
+const apiHost='https://ugreen-nas.tail7924f9.ts.net:8443';
 async function request(route,body={}){
  const auth=sessionToken;const response=await fetch(apiHost+'/api/'+route,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',...(auth&&(route==='logout'||route.startsWith('admin/'))?{Authorization:'Bearer '+auth}:{})},body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(15000)});
  if(!response.headers.get('content-type')?.includes('application/json'))throw Error('Der Server ist nicht erreichbar. Bitte versuchen Sie es erneut.');
@@ -377,11 +435,11 @@ const long=d=>fmt(d,{day:'numeric',month:'long',year:'numeric'});
 const short=d=>fmt(d,{day:'2-digit',month:'2-digit',year:'numeric'});
 const label=d=>fmt(d,{weekday:'long',day:'numeric',month:'long'});
 const dateTime=t=>short(t)+' · '+t.slice(11)+' Uhr';
-const interval=b=>short(b.start)+' · '+b.start.slice(11)+' – '+(b.end.slice(0,10)!==b.start.slice(0,10)?short(b.end)+' · ':'')+b.end.slice(11)+' Uhr';
+const interval=b=>short(b.start)+' · '+b.start.slice(11)+' – '+(b.end.slice(0,10)!==b.start.slice(0,10)?short(b.end)+' · ':'')+b.end.slice(11)+' Uhr · '+duration(elapsed(b.start,b.end));
 const today=()=>nowLocal().slice(0,10);
 const button=(action,title,cls='outline',ic='')=>`<button type="button" class="${cls}" data-do="${action}">${ic?icon(ic,19):''}${title}</button>`;
 const statusText={pending:'In Prüfung',question:'Rückfrage',approved:'Genehmigt',rejected:'Abgelehnt',cancelled:'Abgesagt'};
-const badge=b=>`<span class="state ${b.status}">${icon(({approved:'CircleCheck',pending:'Clock',question:'CircleHelp',rejected:'CircleX',cancelled:'CalendarX2'})[b.status],16)}${b.internal&&b.status==='approved'?'Vereinstermin':statusText[b.status]}</span>`;
+const badge=b=>b.blocked&&b.status==='approved'?`<span class="state blocked">${icon('LockKeyhole',16)}Gesperrt</span>`:`<span class="state ${b.status}">${icon(({approved:'CircleCheck',pending:'Clock',question:'CircleHelp',rejected:'CircleX',cancelled:'CalendarX2'})[b.status],16)}${b.internal&&b.status==='approved'?'Vereinstermin':statusText[b.status]}</span>`;
 const group=s=>s.match(/.{1,4}/g).join('-');
 const normalize=s=>s.toUpperCase().replace(/[-\s]/g,'');
 let cfg,occupied=[],selected,month,credentials=null,current,adminMode=false,adminRows=[],filter='active',search='',busy=false,view='',noticeTimer,loading=0;
@@ -427,7 +485,7 @@ function daySlots(d,records=occupied,settings=cfg){
   if(m<a)slots.push([m,a,true]);
   // Sich überlappende Altbuchungen als gemeinsame Belegung abbilden.
   if(a<m&&slots.length&&!slots.at(-1)[2])slots.at(-1)[1]=z;
-  else slots.push([Math.max(m,a),z,false]);
+  else slots.push(b.blocked?[Math.max(m,a),z,false,true]:[Math.max(m,a),z,false]);
   m=z;
  }
  if(m<settings.close)slots.push([m,settings.close,true]);return slots;
@@ -468,12 +526,12 @@ function draw(){
  $('#grid').innerHTML=cells;
  if(focus)$('#grid [data-day="'+selected+'"]')?.focus({preventScroll:true});
  const free=available(selected);
- const times=daySlots(selected).map(([a,b,f])=>{
+ const times=daySlots(selected).map(([a,b,f,blocked])=>{
   const range=f&&free.find(x=>x[1]===b);
   if(!range&&f)return '';
   const row=`<span>${icon('Clock',18)}${hour(range?range[0]:a)} – ${hour(b)} Uhr</span>`;
   if(range&&free.length>1)return `<button type="button" class="slot pick" data-slot="${range[0]}">${row}<span class="pill">Anfragen ${icon('ArrowRight',15)}</span></button>`;
-  return `<div class="slot">${row}<span class="pill${f?'':' red'}">${f?'Frei':'Belegt'}</span></div>`;
+  return `<div class="slot">${row}<span class="pill${f?'':blocked?' blocked':' red'}">${f?'Frei':blocked?'Gesperrt':'Belegt'}</span></div>`;
  }).join('');
  const next=!free.length&&nextFree(shift(selected,1));
  $('#day').innerHTML=`<div class="kicker">${icon('CalendarDays',17)} Tagesübersicht</div><h2>${label(selected)}</h2>
@@ -485,7 +543,7 @@ function draw(){
 }
 let revision='',lastLoad=0;
 function disconnected(){
- $('#connection').innerHTML='Der Kalender konnte nicht aktualisiert werden. '+button('retry','Erneut versuchen','outline','RefreshCw');
+ $('#connection').innerHTML='Kalender vorübergehend offline. Die Verbindung wird automatisch erneut versucht. '+button('retry','Erneut versuchen','outline','RefreshCw');
  if(!cfg)$('#day').innerHTML='<p>Die freien Zeiten sind vorübergehend nicht verfügbar.</p>';
 }
 async function refresh(force=false){
@@ -547,7 +605,7 @@ function wireTimes(f,original=null){
    if(v.to.value>v.to.max)throw Error('Das Enddatum darf höchstens ein Jahr in der Zukunft liegen.');
    validate({...b,note:'x'},cfg,records,true,original?.start);
    hint.className='small'+(v.to.value!==first?' overnight':'');
-   hint.textContent=next?'Ende am Folgetag, '+short(b.end)+' um '+v.z.value+' Uhr.':v.to.value!==first?'Alle Tage dazwischen sind eingeschlossen.':'Eine frühere Endzeit setzt das Ende auf den Folgetag.';
+   hint.textContent=duration(elapsed(b.start,b.end))+' · '+(next?'Ende am Folgetag, '+short(b.end)+' um '+v.z.value+' Uhr.':v.to.value!==first?'Alle Tage dazwischen sind eingeschlossen.':'Eine frühere Endzeit setzt das Ende auf den Folgetag.');
   }catch(err){
    hint.className='warn';
    const conflict=records.find(o=>o.start<b.end&&o.end>b.start);
@@ -563,10 +621,13 @@ function wireTimes(f,original=null){
  check();
 }
 let attempt=null;
-function booking(internal,slot){
+let blocking=false;
+function booking(internal,slot,block=false){
+ blocking=block;
  if(!cfg)throw Error('Bitte warten Sie, bis der Kalender geladen ist.');
  adminMode=internal;
- const d=internal?nextFree(selected)||selected:selected;
+ const at=internal&&view==='report'?(period>today().slice(0,7)?period+'-01':today()):selected;
+ const d=internal&&!block?nextFree(at)||at:at;
  const ranges=available(d);
  const range=slot===undefined?ranges[0]:ranges.find(x=>x[0]===slot);
  if(!range&&!internal){draw();throw Error('Bitte wählen Sie eine freie Zeit.');}
@@ -574,10 +635,10 @@ function booking(internal,slot){
  const a=slot===undefined&&lo===0&&hi>=720?600:lo,z=Math.min(hi,a+120);
  const start=d+'T'+hour(a),end=(z===1440?shift(d,1):d)+'T'+hour(z%1440);
  attempt=null;
- modal(internal?'Vereinstermin eintragen':'Termin anfragen',`
+ modal(block?'Sperrzeit eintragen':internal?'Vereinstermin eintragen':'Termin anfragen',`
  <form id="booking" autocomplete="off">
  ${timeFields(start,end)}
- ${internal?'<label>Titel<input name="note" required maxlength="100" placeholder="z. B. Vereinssitzung"></label><p class="small">Alle Admins sehen den Titel. Bitte keine persönlichen Angaben eintragen.</p>':`<label>Ihr Name<input name="name" autocomplete="off" required maxlength="100" placeholder="Vor- und Nachname"></label>
+ ${block?'<label>Interner Grund<input name="note" required maxlength="100" placeholder="z. B. Reinigung"></label><p class="small">Öffentlich erscheint nur „Gesperrt“. Alle Admins sehen den Grund.</p>':internal?'<label>Titel<input name="note" required maxlength="100" placeholder="z. B. Vereinssitzung"></label><p class="small">Alle Admins sehen den Titel. Bitte keine persönlichen Angaben eintragen.</p>':`<label>Ihr Name<input name="name" autocomplete="off" required maxlength="100" placeholder="Vor- und Nachname"></label>
  <label>Telefonnummer oder E-Mail-Adresse<input name="contact" type="text" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="Eine Angabe genügt"></label>
  <label>Kurzbeschreibung<textarea name="note" required maxlength="600" rows="2" placeholder="z. B. Yoga-Kurs für 12 Personen"></textarea></label>
  <p class="small">Alle Felder sind erforderlich. Bitte nur erfundene Angaben verwenden.</p>`}
@@ -593,6 +654,7 @@ function booking(internal,slot){
 }
 function reviewBooking(f){
  const b=payload(f);
+ if(adminMode&&blocking)b.blocked=true;
  validate(b,cfg,occupied,adminMode);
  const signature=JSON.stringify(b);
  if(attempt?.signature!==signature){
@@ -602,15 +664,15 @@ function reviewBooking(f){
  const summary=$('#bookingSummary');
  f.hidden=true;summary.hidden=false;
  $('#modalTitle').textContent='Stimmen die Angaben?';
- summary.innerHTML=`<div class="box review"><small>Beginn</small><strong>${dateTime(b.start)}</strong><small>Ende${b.end.slice(0,10)===shift(b.start.slice(0,10),1)?' am Folgetag':''}</small><strong>${dateTime(b.end)}</strong></div>
- <div class="review">${adminMode?'':'<small>Name und Kontakt</small><p>'+esc(b.name)+'<br>'+esc(b.contact)+'</p>'}<small>${adminMode?'Titel':'Kurzbeschreibung'}</small><p>${esc(b.note)}</p></div>
- <p class="warn">${adminMode?'Der Raum wird im Testkalender sofort belegt.':'Vereinstest mit echtem E-Mail-Versand. Erst nach der Genehmigung ist der Raum im Testkalender belegt.'}</p>
- <div class="actions">${button('reviseBooking','Zurück','outline','ArrowLeft')}${button('submitBooking',adminMode?'Termin eintragen':'Anfrage absenden','primary',adminMode?'Check':'Send')}</div>`;
+ summary.innerHTML=`<div class="box review"><small>Beginn</small><strong>${dateTime(b.start)}</strong><small>Ende${b.end.slice(0,10)===shift(b.start.slice(0,10),1)?' am Folgetag':''}</small><strong>${dateTime(b.end)}</strong><small>Dauer</small><strong>${duration(elapsed(b.start,b.end))}</strong></div>
+ <div class="review">${adminMode?'':'<small>Name und Kontakt</small><p>'+esc(b.name)+'<br>'+esc(b.contact)+'</p>'}<small>${blocking?'Interner Grund':adminMode?'Titel':'Kurzbeschreibung'}</small><p>${esc(b.note)}</p></div>
+ <p class="warn">${blocking?'Die Zeit wird sofort gesperrt. Offene Anfragen bleiben erhalten und können bei Überschneidung nicht genehmigt werden.':adminMode?'Der Raum wird im Testkalender sofort belegt.':'Vereinstest mit echtem E-Mail-Versand. Erst nach der Genehmigung ist der Raum im Testkalender belegt.'}</p>
+ <div class="actions">${button('reviseBooking','Zurück','outline','ArrowLeft')}${button('submitBooking',blocking?'Zeit sperren':adminMode?'Termin eintragen':'Anfrage absenden','primary',adminMode?'Check':'Send')}</div>`;
  dlg.scrollTop=0;$('#modalTitle').focus();
 }
 function reviseBooking(){
  $('#bookingSummary').hidden=true;$('#booking').hidden=false;
- $('#modalTitle').textContent=adminMode?'Vereinstermin eintragen':'Termin anfragen';
+ $('#modalTitle').textContent=blocking?'Sperrzeit eintragen':adminMode?'Vereinstermin eintragen':'Termin anfragen';
  dlg.scrollTop=0;$('#modalTitle').focus();
 }
 async function submitBooking(){
@@ -630,7 +692,7 @@ async function submitBooking(){
   throw e;
  }
  attempt=null;choose(b.start.slice(0,10));
- if(adminMode){filter='active';search='';await admin();notify('Vereinstermin eingetragen.');await refresh(true);}
+ if(adminMode){filter='active';search='';monthOnly='';await admin();notify(blocking?'Sperrzeit eingetragen.':'Vereinstermin eingetragen.');await refresh(true);}
  else{credentials=result;receipt(b);}
 }
 function payload(form){
@@ -670,22 +732,80 @@ function adminLogin(){
  modal(review?'Terminanfrage prüfen':'Heimatverein',`<form id="login">${review?'<p>Freigabe für Vorgang '+group(review.id)+'. Bitte melden Sie sich mit dem Vereinspasswort an.</p>':''}${DEMO?'<p class="warn">Demo ohne Passwort. Alle Testdaten in diesem Browser sind sichtbar.</p>':'<label>Benutzername<input name="username" value="admin" required autocomplete="username"></label><label>Vereinspasswort<input type="password" name="password" required autocomplete="current-password"></label>'}
  <div class="actions"><button class="primary wide">${icon('LockKeyhole',18)}${DEMO?'Demo-Verwaltung öffnen':'Anmelden'}</button></div></form>`);
 }
+let analytics,period,annual=false;
+const hoursText=n=>(n/60).toLocaleString('de-DE',{maximumFractionDigits:1})+' Std.';
+const monLabel=m=>fmt(m+'-01',{month:'long'});
+function monthsOf(y){return Array.from({length:12},(_,i)=>y+'-'+pad(i+1));}
+function publicYear(y=Number(month.slice(0,4))){
+ const first=today(),last=shift(first,365);
+ modal('Jahresübersicht',`<div class="row"><button type="button" class="outline square" data-year="${y-1}" aria-label="Vorheriges Jahr" ${y<=+first.slice(0,4)?'disabled':''}>${icon('ChevronLeft')}</button><h3>${y}</h3><button type="button" class="outline square" data-year="${y+1}" aria-label="Nächstes Jahr" ${y>=+last.slice(0,4)?'disabled':''}>${icon('ChevronRight')}</button></div>
+ <p class="small">Monat wählen, um freie Zeiten zu sehen. Belegte Zeiten enthalten auch Sperrzeiten.</p>
+ <div class="months">${monthsOf(y).map(m=>{
+  const off=m<first.slice(0,7)||m>last.slice(0,7);
+  const from=m===first.slice(0,7)?first:m+'-01';
+  const until=nextMonth(m+'-01');
+  let freeDays=0,total=0;
+  if(!off)for(let d=from;d<until&&d<=last;d=shift(d,1)){total++;if(available(d).length)freeDays++;}
+  return `<button type="button" data-jump="${m}" class="outline" ${off?'disabled':''}><b>${monLabel(m)}</b><small>${off?'Außerhalb des Zeitraums':freeDays===0?'Ausgebucht':freeDays+' von '+total+' Tagen verfügbar'}</small></button>`;
+ }).join('')}</div>${button('close','Zum Kalender','link wide')}`,true);
+}
+function reportMonth(m){
+ const row=analytics.months.find(r=>r.month===m)||{booked:0,blocked:0,starts:0};
+ const first=m+'-01',end=nextMonth(first),from=first<analytics.since?analytics.since:first;
+ const cap=end<=from?0:elapsed(from+'T00:00',end+'T00:00');
+ return {...row,m,cap};
+}
+function ratio(row){
+ const open=row.cap-row.blocked;
+ if(open<=0)return '–';
+ return (row.booked/open).toLocaleString('de-DE',{style:'percent',maximumFractionDigits:2});
+}
+async function report(mode=annual,m=period||(month||today()).slice(0,7)){
+ analytics=await request('admin/report');period=m;annual=mode;
+ const year=+period.slice(0,4),min=analytics.since.slice(0,7),max=shift(today(),365).slice(0,7);
+ const rows=(annual?monthsOf(year):[period]).map(reportMonth);
+ const total=rows.reduce((t,r)=>({cap:t.cap+r.cap,booked:t.booked+r.booked,blocked:t.blocked+r.blocked,starts:t.starts+r.starts}),{cap:0,booked:0,blocked:0,starts:0});
+ const metrics=[['Buchungen',total.starts],['Gebucht',hoursText(total.booked)],['Gesperrt',hoursText(total.blocked)],['Auslastung',ratio(total)]];
+ const step=dir=>annual?String(year+dir)+'-'+period.slice(5):dir<0?shift(period+'-01',-1).slice(0,7):nextMonth(period+'-01').slice(0,7);
+ const bounded=m=>m<min?min:m>max?max:m;
+ const heading=annual?year:monLabel(period)+' '+year;
+ const prev=bounded(step(-1)),next=bounded(step(1));
+ const scale=Math.max(60,...rows.map(r=>r.booked+r.blocked));
+ const bars=annual?`<div class="monthBars">${rows.map(r=>`<button type="button" data-period="${r.m}" class="barRow" ${!r.cap||r.m>max?'disabled':''}><b>${monLabel(r.m)}</b>${!r.cap||r.m>max?'<small>Keine Daten</small>':`<span class="meter" aria-hidden="true"><span style="width:${100*r.booked/scale}%"></span><span style="width:${100*r.blocked/scale}%"></span></span><small>${hoursText(r.booked)} · ${hoursText(r.blocked)}</small>`}</button>`).join('')}</div>`:`<p>${hoursText(Math.max(0,total.cap-total.booked-total.blocked))} frei im erfassten Zeitraum</p>
+ <div class="actions">${button('monthList','Termine im Monat','outline')}${button('block','Sperrzeit eintragen','outline','LockKeyhole')}</div>`;
+ modal('Auslastung',`<div class="actions"><button type="button" data-do="monthly" class="${annual?'outline':'primary'}" aria-pressed="${!annual}">Monat</button><button type="button" data-do="yearly" class="${annual?'primary':'outline'}" aria-pressed="${annual}">Jahr</button></div>
+ <div class="row repNav"><button type="button" aria-label="Zurückblättern" class="outline square" data-step="${prev}" ${annual?year<=+min.slice(0,4)?'disabled':'':period<=min?'disabled':''}>${icon('ChevronLeft')}</button>
+ <h3>${heading}</h3><button type="button" aria-label="Weiterblättern" class="outline square" data-step="${next}" ${annual?year>=+max.slice(0,4)?'disabled':'':period>=max?'disabled':''}>${icon('ChevronRight')}</button></div>
+ <div class="metrics">${metrics.map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>
+ ${annual?'<p class="small">Monat auswählen · <b class="bookedKey">Gebucht</b> und <b class="blockKey">gesperrt</b></p>':''}${bars}
+ <p class="small reportNote">Erfasst ab ${short(analytics.since)}. Buchungen zählen im Startmonat. Stunden werden auf die Monate verteilt. Die Auslastung bezieht sich auf die Zeit ohne Sperren. Offene Anfragen zählen nicht.</p>
+ <p class="small ${analytics.backup.failed?'warn':''}">${backupLabel(analytics.backup)}</p>
+ ${button('admin','Zurück zur Verwaltung','outline wide','ArrowLeft')}`,true,'report');
+}
+function backupLabel(state){
+ if(!state||state.failed)return 'Datensicherung prüfen. Bitte die NAS-Verwaltung verständigen.';
+ return 'Letzte geprüfte Sicherung am '+new Intl.DateTimeFormat('de-DE',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'}).format(new Date(state.last))+' Uhr · '+state.count+' gespeichert';
+}
+
+let monthOnly='';
 async function admin(){
  if(!adminMode){adminLogin();return;}
- try{adminRows=await request('admin/list');}
+ try{[adminRows,analytics]=await Promise.all([request('admin/list'),request('admin/report')]);}
  catch(e){if(e.status===401){adminRows=[];current=null;draft=null;attempt=null;adminLogin();$('.error').textContent='Die Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.';return;}throw e;}
  adminMode=true;
- modal('Heimatverein',`<p class="small">Wählen Sie einen Termin zum Bearbeiten oder Absagen. Abgesagte und vergangene Termine finden Sie im Archiv und können sie dort löschen.</p><div class="actions">${button('internal','Vereinstermin eintragen','primary','Plus')}${button('export','Export','outline','Download')}${button('admin','Aktualisieren','outline','RefreshCw')}${button('logout','Abmelden','outline','LogOut')}</div>
- <div class="filters"><select id="filter" aria-label="Termine filtern">${Object.entries({active:'Anstehende Termine',open:'Offene Anfragen',approved:'Genehmigte Termine',archived:'Archiv',all:'Alle Vorgänge'}).map(([k,v])=>'<option value="'+k+'" '+(k===filter?'selected':'')+'>'+v+'</option>').join('')}</select>
+ modal('Heimatverein',`<p class="small">Wählen Sie einen Termin zum Bearbeiten oder Absagen. Abgesagte und vergangene Termine finden Sie im Archiv und können sie dort löschen.</p><div class="actions">${button('internal','Vereinstermin eintragen','primary','Plus')}${button('block','Sperrzeit eintragen','outline','LockKeyhole')}${button('stats','Monat &amp; Jahr','outline','CalendarDays')}${button('export','Export','outline','Download')}${button('admin','Aktualisieren','outline','RefreshCw')}${button('logout','Abmelden','outline','LogOut')}</div>
+ <div class="filters"><select id="filter" aria-label="Termine filtern">${Object.entries({active:'Anstehende Termine',open:'Offene Anfragen',approved:'Genehmigte Termine',blocks:'Sperrzeiten',archived:'Archiv',all:'Alle Vorgänge'}).map(([k,v])=>'<option value="'+k+'" '+(k===filter?'selected':'')+'>'+v+'</option>').join('')}</select>
  <input id="search" type="search" aria-label="Suche" placeholder="Titel, Datum oder Nummer" value="${esc(search)}"></div>
- <div id="adminRows"></div>`,true,'list');
+ ${monthOnly?button('clearMonth',monLabel(monthOnly)+' '+monthOnly.slice(0,4)+' · Filter entfernen','link','X'):''}
+ <div id="adminRows"></div><p class="small backupNote ${analytics.backup.failed?'warn':''}">${backupLabel(analytics.backup)}</p>`,true,'list');
  $('#filter').onchange=e=>{filter=e.target.value;list();};$('#search').oninput=e=>{search=e.target.value;list();};list();
 }
 function list(){
  const now=nowLocal(),query=search.trim().toLowerCase();
  const rows=adminRows.filter(b=>{
+  if(monthOnly&&(b.end<=monthOnly+'-01T00:00'||b.start>=nextMonth(monthOnly+'-01')+'T00:00'))return false;
   const archive=b.end<=now||['cancelled','rejected'].includes(b.status);
-  const fits=filter==='all'||(filter==='archived'?archive:!archive&&(filter==='active'||(filter==='open'?b.status!=='approved':b.status==='approved')));
+  const fits=filter==='all'||(filter==='archived'?archive:!archive&&(filter==='active'||(filter==='open'?b.status!=='approved':filter==='blocks'?b.blocked&&b.status==='approved':!b.blocked&&b.status==='approved')));
   return fits&&(!query||[titleOf(b),b.name,b.note,b.id,group(b.id),short(b.start)].join(' ').toLowerCase().includes(query));
  }).sort((a,b)=>Number(b.unread)-Number(a.unread)||a.start.localeCompare(b.start));
  $('#adminRows').innerHTML=rows.map(b=>`<button class="entry" data-record="${b.id}"><span>${b.unread?'● Neu · ':''}${esc(titleOf(b))}<small>${interval(b)}</small><small>${b.locked||b.internal?'':esc(b.name)+' · '}${group(b.id)}</small></span>${badge(b)}</button>`).join('')||'<p>Keine passenden Vorgänge gefunden.</p>';
@@ -721,7 +841,7 @@ const confirmation=action=>({action,id:current.id,status:current.status,updated:
 let draft;
 function editBooking(b){
 
- modal('Termin bearbeiten',`
+ modal(current.blocked?'Sperrzeit bearbeiten':'Termin bearbeiten',`
  <p class="small">Vorgang ${group(current.id)} · ${interval(current)}</p>
  <form id="editBooking" autocomplete="off">
  <label>Titel<input name="title" value="${esc(titleOf(b))}" required maxlength="100" aria-describedby="titleHelp"></label>
@@ -746,8 +866,8 @@ function previewEdit(form){
  <form id="decision" data-action="edit"><div class="actions">${button('revise','Zurück','outline','ArrowLeft')}<button class="primary">Änderungen speichern</button></div></form>`);
 }
 function recordActions(b,active){
- const cancelLabel=b.status==='approved'?'Termin absagen':adminMode?'Anfrage absagen':'Anfrage zurückziehen';
- return `${adminMode&&active?button('edit','Termin bearbeiten','primary wide editButton'):''}<div class="actions recordActions">
+ const cancelLabel=b.blocked?'Sperrzeit aufheben':b.status==='approved'?'Termin absagen':adminMode?'Anfrage absagen':'Anfrage zurückziehen';
+ return `${adminMode&&active?button('edit',b.blocked?'Sperrzeit bearbeiten':'Termin bearbeiten','primary wide editButton'):''}<div class="actions recordActions">
  ${adminMode?button('admin','Übersicht','outline','ArrowLeft'):button('close','Schließen','outline')}
  ${active?button('cancel',cancelLabel,'danger','CalendarX2'):''}
  ${adminMode&&(!active||b.internal)?button('delete','Endgültig löschen','danger','Trash2'):''}</div>`;
@@ -782,9 +902,9 @@ function detail(b){
  ${recordActions(b,active)}`,adminMode,'detail');
 }
 function confirmAction(action){
- const title=({cancel:current.status==='approved'?'Termin absagen':adminMode?'Anfrage absagen':'Anfrage zurückziehen',delete:'Endgültig löschen',approve:'Termin genehmigen',reject:'Anfrage ablehnen',ask:'Rückfrage senden'})[action];
+ const title=({cancel:current.blocked?'Sperrzeit aufheben':current.status==='approved'?'Termin absagen':adminMode?'Anfrage absagen':'Anfrage zurückziehen',delete:'Endgültig löschen',approve:'Termin genehmigen',reject:'Anfrage ablehnen',ask:'Rückfrage senden'})[action];
  const cancelText=current.internal?'Der Raum wird wieder frei. Der abgesagte Termin bleibt im Archiv.':(current.status==='approved'?'Der Raum wird wieder frei. ':'')+'Die Absage bleibt unter „Meine Anfrage“ sichtbar. Es wird keine automatische E-Mail verschickt.';
- const description=({cancel:cancelText,delete:current.internal?'Der Vereinstermin wird unwiderruflich gelöscht. Eine bestehende Belegung entfällt.':'Dieser Vorgang und alle Nachrichten werden unwiderruflich gelöscht. Auch die anfragende Person kann den Status danach nicht mehr abrufen.',approve:'Der Raum wird für diesen Zeitraum verbindlich reserviert.',reject:'Die Anfrage wird geschlossen. Die Absage ist im Vorgang sichtbar.',ask:'Die Anfrage wartet dann auf eine Antwort.'})[action];
+ const description=({cancel:current.blocked?'Der Raum wird wieder frei. Die Sperrzeit bleibt im Archiv.':cancelText,delete:current.blocked?'Die Sperrzeit wird endgültig gelöscht.':current.internal?'Der Vereinstermin wird unwiderruflich gelöscht. Eine bestehende Belegung entfällt.':'Dieser Vorgang und alle Nachrichten werden unwiderruflich gelöscht. Auch die anfragende Person kann den Status danach nicht mehr abrufen.',approve:'Der Raum wird für diesen Zeitraum verbindlich reserviert.',reject:'Die Anfrage wird geschlossen. Die Absage ist im Vorgang sichtbar.',ask:'Die Anfrage wartet dann auf eine Antwort.'})[action];
  modal(title+'?',`<div class="box"><b>${interval(current)}</b><p>${esc(titleOf(current))} · Vorgang ${group(current.id)}</p>${badge(current)}</div><p>${description}</p>
  <form id="decision" data-action="${action}">${!current.internal&&!current.locked&&action!=='delete'?'<label>'+(action==='ask'?'Ihre Frage':'Nachricht (optional)')+'<textarea name="message" maxlength="1200" '+(action==='ask'?'required':'')+'></textarea></label>':''}
  <div class="actions">${button('back','Abbrechen')}<button class="${['delete','cancel','reject'].includes(action)?'danger':'primary'}">${title}</button></div></form>`);
@@ -799,7 +919,7 @@ async function change(action,message){
  }else{
   if(action==='edit'){selected=updated.start.slice(0,10);month=selected.slice(0,7)+'-01';draft=null;}
   detail(updated);
-  notify(action==='cancel'?'Absage gespeichert.':action==='message'?'Nachricht gesendet.':'Änderung gespeichert.');
+  notify(action==='cancel'?updated.blocked?'Sperrzeit aufgehoben.':'Absage gespeichert.':action==='message'?'Nachricht gesendet.':'Änderung gespeichert.');
  }
  await refresh(true);
 }
@@ -828,14 +948,19 @@ function close(force=false){
  if(!force&&!attempt&&($('#booking')||$('#editBooking')||$('#message')||$('#decision'))&&dlg.querySelector('[data-dirty]')&&!window.confirm('Ungespeicherte Eingaben verwerfen?'))return;
  if(!force&&view==='receipt'&&!window.confirm('Haben Sie die Zugangsdaten gesichert? Nach dem Schließen werden sie nicht mehr angezeigt.'))return;
  if(adminMode)request('logout').catch(()=>notify('Abmeldung fehlgeschlagen. Bitte schließen Sie den Browser.'));
- draft=null;attempt=null;sessionToken='';dlg.close();dlg.innerHTML='';review=null;credentials=null;current=null;adminRows=[];adminMode=false;view='';search='';
+ draft=null;attempt=null;sessionToken='';monthOnly='';analytics=null;period=null;dlg.close();dlg.innerHTML='';review=null;credentials=null;current=null;adminRows=[];adminMode=false;view='';search='';
 }
 dlg.oncancel=e=>{e.preventDefault();if(!busy)close();};
 function privacy(){
- modal('Hinweise zum Datenschutz',`<p>${DEMO?'Diese Demo speichert Testdaten nur in diesem Browser. Alle Personen mit Zugriff auf das Browserprofil können diese Daten einsehen. Bitte keine echten Daten eingeben.':'Im öffentlichen Kalender erscheinen nur genehmigte Zeiten. Name, Kontaktdaten, Beschreibung und Nachrichten sind über den privaten Zugang und über den Freigabelink nach Vereinsanmeldung sichtbar. Der Heimatverein nutzt die Kontaktdaten für Rückfragen. Für die Genehmigung erhält das zuständige Postfach Zeitraum, Vorgangsnummer und einen persönlichen Freigabelink. Zum Schutz vor Massenanfragen werden für bis zu 24 Stunden pseudonyme Kennungen für Kontakt und Internetanschluss verglichen und anschließend automatisch bereinigt. Wer Ihre Zugangsdaten kennt, kann Ihren Vorgang einsehen und absagen.'}</p>
+ modal('Hinweise zum Datenschutz',`<p>${DEMO?'Diese Demo speichert Testdaten nur in diesem Browser. Alle Personen mit Zugriff auf das Browserprofil können diese Daten einsehen. Bitte keine echten Daten eingeben.':'Im öffentlichen Kalender erscheinen nur genehmigte Zeiten. Name, Kontaktdaten, Beschreibung und Nachrichten sind über den privaten Zugang und über den Freigabelink nach Vereinsanmeldung sichtbar. Geprüfte Sicherungen werden bis zu sieben Tage aufbewahrt. Für die Auslastung bleiben monatliche Summen ohne Namen oder Kontaktdaten erhalten. Der Heimatverein nutzt die Kontaktdaten für Rückfragen. Für die Genehmigung erhält das zuständige Postfach Zeitraum, Vorgangsnummer und einen persönlichen Freigabelink. Zum Schutz vor Massenanfragen werden für bis zu 24 Stunden pseudonyme Kennungen für Kontakt und Internetanschluss verglichen und anschließend automatisch bereinigt. Wer Ihre Zugangsdaten kennt, kann Ihren Vorgang einsehen und absagen.'}</p>
  ${DEMO?'':'<p>Abgeschlossene Vorgänge werden nach '+cfg.retentionDays+' Tagen automatisch entfernt. Bei abgelehnten und abgesagten Anfragen zählt der Tag der Entscheidung, sonst der Veranstaltungstag.</p><p>'+esc(cfg.contact||'Vereinstest auf privatem NAS mit Cloudflare für den HTTPS-Zugriff und Purelymail für den Versand. Bitte nur erfundene Daten verwenden. Externe E-Mails und heruntergeladene Dateien werden getrennt aufbewahrt.')+'</p>'}${button('close','Schließen','outline wide')}`);
 }
 const commands={
+ year:()=>{if(cfg)publicYear();else throw Error('Bitte warten Sie, bis der Kalender geladen ist.');},
+ block:()=>booking(true,undefined,true),stats:()=>report(false,(month||today()).slice(0,7)),
+ monthly:()=>report(false),yearly:()=>report(true),
+ monthList:()=>{monthOnly=period;filter='all';search='';return admin();},
+ clearMonth:()=>{monthOnly='';return admin();},
  retry:()=>refresh(true),submitBooking,reviseBooking,
  edit:()=>editBooking(current),revise:()=>editBooking(draft),
  sendAgain:resend,demoMail,demoReview:()=>{if(DEMO&&adminMode){review={id:current.id,proof:'demo'};detail(current);}},
@@ -853,9 +978,13 @@ async function run(fn){
 }
 dlg.addEventListener('input',e=>{e.target.dataset.dirty='1';});
 document.addEventListener('click',e=>{
- const target=e.target.closest('[data-do],[data-day],[data-record],[data-slot]');
+ const target=e.target.closest('[data-do],[data-day],[data-record],[data-slot],[data-year],[data-jump],[data-period],[data-step]');
  if(!target)return;e.preventDefault();
  run(async()=>{
+  if(target.dataset.year)return publicYear(+target.dataset.year);
+  if(target.dataset.period)return report(false,target.dataset.period);
+  if(target.dataset.step)return report(annual,target.dataset.step);
+  if(target.dataset.jump){const d=target.dataset.jump+'-01';close();choose(d<today()?today():d);return;}
   if(target.dataset.slot!==undefined){booking(false,Number(target.dataset.slot));return;}
   if(target.dataset.day){choose(target.dataset.day,true);return;}
   if(target.dataset.record){await Promise.all([refresh(),openRecord(target.dataset.record,true)]);return;}
@@ -909,7 +1038,8 @@ window.addEventListener('offline',disconnected);
 document.addEventListener('visibilitychange',resume);
 window.addEventListener('pageshow',e=>{if(e.persisted)resume();});
 window.addEventListener('pagehide',()=>{if(adminMode||current)close(true);});
-setInterval(()=>{if(!document.hidden&&!busy)refresh();},30000);
+setInterval(()=>{if(!document.hidden&&!busy&&$('#connection').textContent)refresh();},20000);
+setInterval(()=>{if(!document.hidden&&!busy&&!$('#connection').textContent)refresh();},30000);
 
 </script>
 
@@ -954,7 +1084,7 @@ function loadExport(format){
  });
  loadingExport.set(format,job);return job;
 }
-const exportNote=b=>[b.title,b.note!==b.title?b.note:''].filter(Boolean).join(' · ');
+const exportNote=b=>[duration(elapsed(b.start,b.end)),b.title,b.note!==b.title?b.note:''].filter(Boolean).join(' · ');
 async function saveCalendar({from,to,scope},format){
  if(to<from)throw Error('Das Enddatum muss am oder nach dem Anfangsdatum liegen.');
  if(to>shift(from,365))throw Error('Bitte wählen Sie höchstens 366 Tage pro Datei.');
@@ -1010,7 +1140,7 @@ async function calendarXLSX(plan){
  });
  const head=sheet.addRow(labels);head.height=26;head.eachCell(c=>style(c,'0B5895','FFFFFF',11,true));
  const date=t=>new Date(t+(t.length===10?'T00:00':'')+':00Z');
- const palette={'Frei':['E3F3EB','146146'],'Belegt':['FCEAE6','9B382E'],'Genehmigt':['E3F3EB','146146']};
+ const palette={'Gesperrt':['FFF0CD','794B02'],'Frei':['E3F3EB','146146'],'Belegt':['FCEAE6','9B382E'],'Genehmigt':['E3F3EB','146146']};
  const linesFor=(s,w)=>String(s).split(/\r?\n/).reduce((n,line)=>n+Math.max(1,Math.ceil(line.length/(w*.78))),0);
  function add(values){
   const row=sheet.addRow(values);
@@ -1025,9 +1155,9 @@ async function calendarXLSX(plan){
   });
  }
  if(internal){
-   for(const b of plan.events)add([date(b.start),date(b.end),statusText[b.status],String(b.name),exportNote(b)]);
+   for(const b of plan.events)add([date(b.start),date(b.end),b.blocked?'Gesperrt':statusText[b.status],String(b.name),exportNote(b)]);
   }else{
-   for(const d of plan.days)for(const [a,z,free] of d.slots)add([date(d.date),d.week,a/1440,z/1440,free?'Frei':'Belegt']);
+   for(const d of plan.days)for(const [a,z,free,lock] of d.slots)add([date(d.date),d.week,a/1440,z/1440,free?'Frei':lock?'Gesperrt':'Belegt']);
   }
  if(sheet.rowCount===5){sheet.mergeCells('A6:E6');sheet.getCell('A6').value='Keine offenen oder genehmigten Termine im gewählten Zeitraum.';sheet.getRow(6).height=27;}
  else sheet.autoFilter='A5:E'+sheet.rowCount;
@@ -1117,7 +1247,7 @@ async function calendarPDF(plan){
    if(!plan.events.length)await textAt(page,'Keine offenen oder genehmigten Termine im gewählten Zeitraum.',38,151,11);
    for(const b of plan.events){
     const dates=[b.start,b.end].map(t=>short(t)+'  '+t.slice(11));
-    const status=statusText[b.status];
+    const status=b.blocked?'Gesperrt':statusText[b.status];
     await drawRow([dates,[status],wrap(b.name,99),wrap(exportNote(b),208)],[ink,b.status==='approved'?green:amber,ink,ink]);
    }
   }else{
@@ -1125,7 +1255,7 @@ async function calendarPDF(plan){
    for(const d of plan.days){
     if(lastMonth&&lastMonth!==d.date.slice(0,7))await newPage();
     lastMonth=d.date.slice(0,7);
-    function times(f,w){return wrap(d.slots.filter(t=>t[2]===f).map(([a,b])=>hour(a)+'–'+hour(b)).join(', ')||'–',w);}
+    function times(f,w){return wrap(d.slots.filter(t=>t[2]===f).map(([a,b,,lock])=>hour(a)+'–'+hour(b)+(lock?' gesperrt':'')).join(', ')||'–',w);}
     await drawRow([[d.week+'  '+short(d.date)],times(true,202),times(false,212)],[ink,green,red]);
    }
   }
