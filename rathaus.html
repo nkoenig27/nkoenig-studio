@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA' 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz' 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI' 'sha384-+c+dLSWs+yXm90Z0vk2FU88q8AU2ZKYFVcSux0FRjH6TfLV5M2MGx7VQRo/LSsVe' 'sha384-+1YrJtNP9iwZIzPmZuX+XOd0L9CW7xS25zAqBE1+0YWZyb4ouPVfFiixGDZXeLcj' 'sha384-g8XGXW74sE0Lxx43Xvf1AYrL2+YAro+nU0FKoBUIYlI1FmMWPVokrPjfjUyE+2AL' 'sha384-IRWjbBk/2Tjd5P6q97Q6R8/7qRsua9HwP7kFiukn83eMLg85HxziPJi1MrPWQfu2'; connect-src https://ugreen-nas.tail7924f9.ts.net:8443; img-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA' 'sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz' 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI' 'sha384-IZLufXTJ597wFOfTvaQjAfJggl2XGFmwRXQ+XhM61dGlX7zlkgHuIFB3lR+9BZ+C' 'sha384-+1YrJtNP9iwZIzPmZuX+XOd0L9CW7xS25zAqBE1+0YWZyb4ouPVfFiixGDZXeLcj' 'sha384-+sKk4rVB7ZFsX46WJyILtqUB4+D9JfgHbTHXkeOh/ZG24xe62Vxda2fWCgBInpX0' 'sha384-STEPgZODXzj/BYLyEok3bVTE/G93eu1l9ad2zg4e40uIECDhOarc+O9gvbVFfhK3'; connect-src https://ugreen-nas.tail7924f9.ts.net:8443; img-src 'self' data: blob:; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <link rel="preconnect" href="https://ugreen-nas.tail7924f9.ts.net:8443" crossorigin><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/rathaus-wappen-d6a8a66058bb.svg" type="image/svg+xml">
@@ -302,6 +302,12 @@ function nowLocal(){
  const parts=Object.fromEntries(localClock.formatToParts(new Date()).map(x=>[x.type,x.value]));
  return parts.year+'-'+parts.month+'-'+parts.day+'T'+parts.hour+':'+parts.minute;
 }
+// Bindestrich und führende Nullen im laufenden Teil sind bei der Eingabe optional.
+function ticketNumber(value){
+ const plain=clean(value).toUpperCase().replace(/[-\s–‑]/g,'');
+ const parts=/^(20\d{2})(\d{1,12})$/.exec(plain);
+ return parts?parts[1]+'-'+String(Number(parts[2])).padStart(3,'0'):plain;
+}
 function shift(day,n){
  const x=new Date(day+'T12:00Z');
  x.setUTCDate(x.getUTCDate()+n);
@@ -393,7 +399,7 @@ function slices(row){
  return parts;
 }
 
-if(typeof module!=='undefined')module.exports={elapsed,slices,duration,contactInfo,nowLocal,shift,hour,clean,validate,transition};
+if(typeof module!=='undefined')module.exports={ticketNumber,elapsed,slices,duration,contactInfo,nowLocal,shift,hour,clean,validate,transition};
 
 </script>
 <script>
@@ -440,7 +446,7 @@ const today=()=>nowLocal().slice(0,10);
 const button=(action,title,cls='outline',ic='')=>`<button type="button" class="${cls}" data-do="${action}">${ic?icon(ic,19):''}${title}</button>`;
 const statusText={pending:'In Prüfung',question:'Rückfrage',approved:'Genehmigt',rejected:'Abgelehnt',cancelled:'Abgesagt'};
 const badge=b=>b.blocked&&b.status==='approved'?`<span class="state blocked">${icon('LockKeyhole',16)}Gesperrt</span>`:`<span class="state ${b.status}">${icon(({approved:'CircleCheck',pending:'Clock',question:'CircleHelp',rejected:'CircleX',cancelled:'CalendarX2'})[b.status],16)}${b.internal&&b.status==='approved'?'Vereinstermin':statusText[b.status]}</span>`;
-const group=s=>s.match(/.{1,4}/g).join('-');
+const group=s=>/^20\d{2}-\d{3,12}$/.test(s)?s:s.match(/.{1,4}/g).join('-');
 const normalize=s=>s.toUpperCase().replace(/[-\s]/g,'');
 let cfg,occupied=[],selected,month,credentials=null,current,adminMode=false,adminRows=[],filter='active',search='',busy=false,view='',noticeTimer,loading=0;
 function notify(msg){
@@ -704,14 +710,14 @@ function receipt(b){
  modal('Anfrage eingegangen',`<p>${interval(b)}</p><p>${badge({status:'pending'})}</p>
  <h3>Ihre persönlichen Zugangsdaten</h3>
  <div class="box">Vorgangsnummer <b class="secret">${group(id)}</b>Zugangscode <b class="secret">${group(code)}</b></div>
- <p><strong>Bitte speichern Sie beide Angaben jetzt.</strong> Damit können Sie unter „Meine Anfrage“ die Antwort lesen, schreiben oder absagen. Geben Sie den Code nicht weiter.</p>
+ <p><strong>Bitte speichern Sie beide Angaben jetzt.</strong> Damit können Sie unter „Meine Anfrage“ die Antwort lesen, schreiben oder absagen. Am Telefon genügt die Vorgangsnummer. Behalten Sie den Zugangscode für sich.</p>
  <div class="actions">${button('download','Speichern','outline','Download')}${button('print','Drucken','outline','Printer')}</div>
  <p class="small">Bitte prüfen Sie den Stand selbst. Sie erhalten keine automatische E-Mail.</p>
  ${button('openMine','Meine Anfrage öffnen','primary wide','ArrowRight')}` ,false,'receipt');
 }
 function ticket(){
- modal('Meine Anfrage',`<p>Geben Sie die beiden Angaben aus Ihrer Bestätigung ein.</p>
- <form id="ticket"><label>Vorgangsnummer<input name="id" required maxlength="24" autocomplete="off" placeholder="XXXX-XXXX" spellcheck="false"></label>
+ modal('Meine Anfrage',`<p>Geben Sie die Nummer und den Zugangscode aus Ihrer Bestätigung ein. Den Bindestrich können Sie weglassen.</p>
+ <form id="ticket"><label>Vorgangsnummer<input name="id" required maxlength="24" autocomplete="off" placeholder="${today().slice(0,4)}-001" spellcheck="false"></label>
  <label>Zugangscode<input name="code" required maxlength="40" autocapitalize="characters" spellcheck="false" autocomplete="off"></label>
  <p class="small">Sie können auch den gesamten Text aus der gespeicherten Bestätigung einfügen.</p>
  <button class="primary wide">Anfrage öffnen ${icon('ArrowRight')}</button></form>
@@ -720,7 +726,7 @@ function ticket(){
 // Der individuelle Link bleibt nur bis zum Schließen des Vorgangs im Arbeitsspeicher.
 let review=null;
 function readInvitation(){
- const match=/^#freigabe=([A-Z2-9]{8})\.([a-f0-9]{64})$/.exec(location.hash);
+ const match=/^#freigabe=([A-Z2-9]{8}|20\d{2}-\d{3,12})\.([a-f0-9]{64})$/.exec(location.hash);
  if(DEMO||!match)return;
  history.replaceState(null,'',location.pathname);
  review={id:match[1],proof:match[2]};
@@ -806,7 +812,7 @@ function list(){
   if(monthOnly&&(b.end<=monthOnly+'-01T00:00'||b.start>=nextMonth(monthOnly+'-01')+'T00:00'))return false;
   const archive=b.end<=now||['cancelled','rejected'].includes(b.status);
   const fits=filter==='all'||(filter==='archived'?archive:!archive&&(filter==='active'||(filter==='open'?b.status!=='approved':filter==='blocks'?b.blocked&&b.status==='approved':!b.blocked&&b.status==='approved')));
-  return fits&&(!query||[titleOf(b),b.name,b.note,b.id,group(b.id),short(b.start)].join(' ').toLowerCase().includes(query));
+  return fits&&( !query||ticketNumber(query)===b.id||[titleOf(b),b.name,b.note,b.id,group(b.id),short(b.start)].join(' ').toLowerCase().includes(query));
  }).sort((a,b)=>Number(b.unread)-Number(a.unread)||a.start.localeCompare(b.start));
  $('#adminRows').innerHTML=rows.map(b=>`<button class="entry" data-record="${b.id}"><span>${b.unread?'● Neu · ':''}${esc(titleOf(b))}<small>${interval(b)}</small><small>${b.locked||b.internal?'':esc(b.name)+' · '}${group(b.id)}</small></span>${badge(b)}</button>`).join('')||'<p>Keine passenden Vorgänge gefunden.</p>';
 }
@@ -999,7 +1005,7 @@ document.addEventListener('submit',e=>{
   if(f.getAttribute('id')==='booking'){
    if(!f.hidden&&!f.querySelector('.primary').disabled)reviewBooking(f);
   }
-  if(f.getAttribute('id')==='ticket'){credentials={id:normalize(data.id),code:normalize(data.code)};await openRecord(credentials.id,false);}
+  if(f.getAttribute('id')==='ticket'){credentials={id:ticketNumber(data.id),code:normalize(data.code)};await openRecord(credentials.id,false);}
   if(f.getAttribute('id')==='login'){await request('login',data);adminMode=true;filter='active';search='';
    if(review){await Promise.all([refresh(),openRecord(review.id,true)]);}else await admin();}
   if(f.getAttribute('id')==='message')await change('message',data.message);
@@ -1084,7 +1090,7 @@ function loadExport(format){
  });
  loadingExport.set(format,job);return job;
 }
-const exportNote=b=>[duration(elapsed(b.start,b.end)),b.title,b.note!==b.title?b.note:''].filter(Boolean).join(' · ');
+const exportNote=b=>[b.id&&b.name!==("Anfrage "+b.id)?"Nr. "+b.id:"",duration(elapsed(b.start,b.end)),b.title,b.note!==b.title?b.note:''].filter(Boolean).join(' · ');
 async function saveCalendar({from,to,scope},format){
  if(to<from)throw Error('Das Enddatum muss am oder nach dem Anfangsdatum liegen.');
  if(to>shift(from,365))throw Error('Bitte wählen Sie höchstens 366 Tage pro Datei.');
